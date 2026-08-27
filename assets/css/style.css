@@ -6,7 +6,7 @@
   --gold: #d9a24e;
   --blush: #f6d9d2;
   --text: #3d2b28;
-  --text-light: #8a6f6a;
+  --text-light: #55413c;
   --white: #fffaf6;
   --font-display: 'Fredoka', sans-serif;
   --font-body: 'Poppins', sans-serif;
@@ -47,15 +47,26 @@ a { text-decoration: none; color: inherit; }
   padding: 6vh 6vw;
   gap: 4rem;
   overflow: hidden;
+  background: var(--blush);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -50%;
+  left: 0;
+  width: 200%;
+  height: 200%;
   background: linear-gradient(135deg, var(--white) 0%, var(--blush) 55%, var(--peach) 100%);
-  background-size: 200% 200%;
+  will-change: transform;
   animation: gradientShift 12s ease infinite;
 }
 
 @keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% { transform: translateX(0%); }
+  50% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
 }
 
 .blob {
@@ -119,10 +130,12 @@ a { text-decoration: none; color: inherit; }
   color: transparent;
   animation: shine 4s linear infinite;
   display: inline-block;
+  will-change: filter;
 }
 
 @keyframes shine {
-  to { background-position: 300% center; }
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
 }
 
 .subtitle {

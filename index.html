@@ -29,7 +29,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/bloom-product-hero.jpg" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -60,7 +63,7 @@
 
     <div class="hero-visual">
       <div class="product-frame">
-        <img src="assets/img/bloom-product-hero.jpg" alt="Frasco de BLOOM Lip Oil junto a una flor rosa" class="product-image">
+        <img src="assets/img/bloom-product-hero.jpg" alt="Frasco de BLOOM Lip Oil junto a una flor rosa" class="product-image" width="1122" height="1402" fetchpriority="high">
       </div>
       <div class="floating-emoji e1">💋</div>
       <div class="floating-emoji e2">🍓</div>
@@ -69,6 +72,7 @@
     </div>
   </header>
 
+  <main>
   <!-- Tagline banner -->
   <section class="tagline-banner">
     <div class="tagline-content reveal">
@@ -133,7 +137,7 @@
   <!-- Lifestyle -->
   <section class="lifestyle">
     <div class="lifestyle-media">
-      <img src="assets/img/bloom-model.jpg" alt="Modelo aplicándose BLOOM Lip Oil" loading="lazy">
+      <img src="assets/img/bloom-model.jpg" alt="Modelo aplicándose BLOOM Lip Oil" loading="lazy" width="1122" height="1402">
     </div>
     <div class="lifestyle-content">
       <h2>Se aplica en segundos, se nota todo el día</h2>
@@ -178,6 +182,7 @@
       <p class="demo-note"><em>Sitio de demostración: este formulario no envía tu correo a ningún servidor real ni aplica descuentos reales.</em></p>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
