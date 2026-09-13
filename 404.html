@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página no encontrada · BLOOM</title>
+
+<meta name="description" content="BLOOM — Esta página no existe. Volvé al inicio para conocer el lip oil natural en preventa." />
+<meta name="robots" content="noindex" />
+
+<meta name="theme-color" content="#2b1a1a" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+  .notfound {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8vh 6vw 6vh;
+    gap: 1.4rem;
+    overflow: hidden;
+    background: var(--blush);
+  }
+
+  .notfound::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: -50%;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg, var(--white) 0%, var(--blush) 55%, var(--peach) 100%);
+    animation: gradientShift 12s ease infinite;
+  }
+
+  .notfound .blob { z-index: 0; }
+
+  .notfound-logo {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .notfound-code {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 16vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--pink), var(--peach), var(--gold), var(--pink));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .notfound-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--text);
+    max-width: 560px;
+  }
+
+  .notfound-text {
+    position: relative;
+    z-index: 2;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+
+  .notfound .btn {
+    position: relative;
+    z-index: 2;
+  }
+
+  .notfound footer.footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 3rem;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+
+  <main class="notfound">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <a href="index.html" class="notfound-logo">BLOOM 🌸</a>
+
+    <p class="notfound-code">404</p>
+    <h1 class="notfound-title">Esta página todavía no floreció</h1>
+    <p class="notfound-text">No encontramos lo que buscabas. Puede que el enlace esté roto o que la página se haya movido. Volvé al inicio para conocer BLOOM.</p>
+
+    <a href="index.html" class="btn btn-primary">Volver al inicio 🌸</a>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-logo">BLOOM 🌸</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 BLOOM. Marca ficticia de demostración.</span>
+        <span class="footer-credit">Sitio de prueba realizado por <a href="https://deploystudio.com.ar/" target="_blank" rel="noopener noreferrer"><img class="footer-deploy-logo" src="assets/img/deploy-logo.png" alt="Deploy" width="900" height="200" loading="lazy"></a></span>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
