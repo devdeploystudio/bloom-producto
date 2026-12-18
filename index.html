@@ -7,7 +7,7 @@
 
 <meta name="description" content="BLOOM — Lip oil natural que hidrata, ilumina y da color a tus labios sin dejar pegajosidad. Sumate a la preventa y obtené 20% off en tu primer pedido." />
 
-<meta name="theme-color" content="#2b1a1a" />
+<meta name="theme-color" content="#f6d9d2" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
 <!-- TODO: confirmar/actualizar la URL real al deployar -->
@@ -30,142 +30,212 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/bloom-product-hero.jpg" fetchpriority="high">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="assets/img/fx/frasco.webp" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,600&family=Jost:wght@300;400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/fx.css">
 </head>
 <body>
 
+  <!-- Entrada: una gota de lip oil cae y el sitio se abre como una flor -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__core">
+      <svg class="loader__drop" viewBox="0 0 40 56"><use href="#drop"/></svg>
+      <span class="loader__ring"></span>
+      <span class="loader__word">BLOOM</span>
+    </div>
+  </div>
+
+  <!-- símbolos compartidos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="dropG" cx="35%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+        <stop offset=".22" stop-color="#ffd2cb"/>
+        <stop offset=".62" stop-color="#d98b86"/>
+        <stop offset="1" stop-color="#b9504f"/>
+      </radialGradient>
+      <linearGradient id="lipG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e58a86"/>
+        <stop offset="1" stop-color="#b9504f"/>
+      </linearGradient>
+      <symbol id="drop" viewBox="0 0 40 56">
+        <path d="M20 2C22 14 37 24 37 38a17 17 0 0 1-34 0C3 24 18 14 20 2Z" fill="url(#dropG)"/>
+        <ellipse cx="13" cy="34" rx="3.4" ry="6.2" fill="#fff" opacity=".7" transform="rotate(14 13 34)"/>
+      </symbol>
+      <symbol id="lips" viewBox="0 0 100 62">
+        <path d="M50 14C42 4 24 4 5 27c15 10 31 14 45 14s30-4 45-14C76 4 58 4 50 14Z" fill="url(#lipG)"/>
+        <path d="M5 27c10 22 28 32 45 32s35-10 45-32C80 37 64 41 50 41S20 37 5 27Z" fill="#c9605f"/>
+        <path d="M18 24c8-8 16-9 24-5" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M30 49c9 4 18 4 28 1" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas class="trail" id="trail" aria-hidden="true"></canvas>
+  <div class="cur" id="cur" aria-hidden="true">
+    <svg class="cur__drop" viewBox="0 0 40 56"><use href="#drop"/></svg>
+    <span class="cur__label"></span>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#top" class="nav__mark" aria-label="BLOOM, inicio">BLOOM</a>
+    <ul class="nav__links">
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#aplicacion">Aplicación</a></li>
+      <li><a href="#tonos">Tonos</a></li>
+    </ul>
+    <a href="#preventa" class="btn btn-primary nav__cta">Preventa</a>
+  </nav>
+
   <!-- Hero -->
-  <header class="hero">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <header class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true"><i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i></div>
+    <div class="hero__word" aria-hidden="true">BLOOM</div>
 
-    <div class="hero-content">
-      <span class="badge">💄 Lanzamiento 1 de Septiembre</span>
-      <h1>Conocé <span class="highlight">BLOOM</span></h1>
-      <p class="subtitle">El lip oil que hidrata, ilumina y le da color a tus labios. Fórmula natural, brillo real, sin pegajosidad.</p>
+    <div class="hero__objs" id="heroObjs" aria-hidden="true">
+      <img class="o o-peonia" data-d="26" src="assets/img/fx/peonia.webp" alt="" width="900" height="803" decoding="async">
+      <img class="o o-ramita" data-d="40" src="assets/img/fx/ramita.webp" alt="" width="760" height="527" decoding="async">
+      <img class="o o-frutilla fl" data-d="60" src="assets/img/fx/frutilla.webp" alt="" width="350" height="640" decoding="async">
+      <img class="o o-durazno fl" data-d="48" src="assets/img/fx/durazno.webp" alt="" width="560" height="573" decoding="async">
+      <img class="o o-coral fl" data-d="34" src="assets/img/fx/coral.webp" alt="" width="760" height="416" decoding="async">
+      <img class="o o-frasco" data-d="14" src="assets/img/fx/frasco.webp" alt="Frasco de BLOOM Lip Oil" width="270" height="1000" fetchpriority="high">
+    </div>
 
+    <div class="hero__copy">
+      <h1>El brillo que <em>florece</em>.</h1>
+      <p class="subtitle">Lip oil que hidrata, ilumina y le da color a tus labios. Fórmula natural, brillo real, sin pegajosidad.</p>
       <div class="cta-group">
-        <a href="#preventa" class="btn btn-primary">Quiero el mío 🎉</a>
-        <a href="#caracteristicas" class="btn btn-ghost">Ver más</a>
+        <a href="#preventa" class="btn btn-primary">Quiero el mío</a>
+        <a href="#beneficios" class="btn btn-ghost">Ver más</a>
       </div>
+    </div>
 
-      <div class="countdown" id="countdown">
+    <div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva al lanzamiento">
+      <p class="countdown__t">Lanzamiento · 1 de septiembre</p>
+      <div class="countdown__row">
         <div class="count-box"><span id="days">00</span><small>días</small></div>
         <div class="count-box"><span id="hours">00</span><small>hs</small></div>
         <div class="count-box"><span id="minutes">00</span><small>min</small></div>
         <div class="count-box"><span id="seconds">00</span><small>seg</small></div>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="product-frame">
-        <img src="assets/img/bloom-product-hero.jpg" alt="Frasco de BLOOM Lip Oil junto a una flor rosa" class="product-image" width="1122" height="1402" fetchpriority="high">
-      </div>
-      <div class="floating-emoji e1">💋</div>
-      <div class="floating-emoji e2">🍓</div>
-      <div class="floating-emoji e3">🍑</div>
-      <div class="floating-emoji e4">✨</div>
-    </div>
   </header>
 
   <main>
-  <!-- Tagline banner -->
-  <section class="tagline-banner">
-    <div class="tagline-content reveal">
-      <h2>Un brillo que se nota, un labio que lo agradece</h2>
-    </div>
-  </section>
+  <!-- Beneficios: se cuentan de a uno mientras se scrollea -->
+  <section class="feat" id="beneficios" aria-labelledby="featTitle">
+    <div class="feat__pin">
+      <div class="wrap feat__grid">
+        <div class="feat__copy">
+          <p class="eyebrow">Hecho con ingredientes reales</p>
+          <h2 id="featTitle">¿Por qué te va a <em>encantar</em>?</h2>
+          <ol class="feat__list" id="featList">
+            <li class="is-on" data-i="0">
+              <b>01</b>
+              <div><h3>Hidratación intensa</h3><p>Aceite de jojoba y manteca de karité que nutren tus labios todo el día.</p></div>
+            </li>
+            <li data-i="1">
+              <b>02</b>
+              <div><h3>100% natural</h3><p>Sin parabenos, sin sulfatos, sin crueldad animal. Ingredientes de origen vegetal.</p></div>
+            </li>
+            <li data-i="2">
+              <b>03</b>
+              <div><h3>Tonos únicos</h3><p>Frutos rojos, durazno y coral. Colores que se adaptan a tu tono natural.</p></div>
+            </li>
+            <li data-i="3">
+              <b>04</b>
+              <div><h3>Packaging responsable</h3><p>Envase de vidrio reciclable y producción con huella de carbono neutra.</p></div>
+            </li>
+          </ol>
+        </div>
 
-  <!-- Caracteristicas -->
-  <section class="features" id="caracteristicas">
-    <h2>¿Por qué te va a encantar?</h2>
-    <p class="section-subtitle">Hecho con ingredientes reales, para que sientas la diferencia desde la primera pasada.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3c3.5 4 6.5 8.1 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 11.1 8.5 7 12 3Z"/>
-          </svg>
+        <div class="feat__stage" aria-hidden="true">
+          <div class="feat__disc">
+            <div class="scene is-on" data-i="0">
+              <i class="gd gd1"></i><i class="gd gd2"></i><i class="gd gd3"></i><i class="gd gd4"></i>
+              <img class="so so-pet1" src="assets/img/fx/petalo.webp" alt="" width="440" height="375" loading="lazy">
+              <img class="so so-pet2" src="assets/img/fx/petalo.webp" alt="" width="440" height="375" loading="lazy">
+              <img class="so so-pet3" src="assets/img/fx/petalo.webp" alt="" width="440" height="375" loading="lazy">
+            </div>
+            <div class="scene" data-i="1">
+              <img class="so so-peon" src="assets/img/fx/peonia.webp" alt="" width="900" height="803" loading="lazy">
+              <img class="so so-ram" src="assets/img/fx/ramita.webp" alt="" width="760" height="527" loading="lazy">
+            </div>
+            <div class="scene" data-i="2">
+              <img class="so so-fru" src="assets/img/fx/frutilla.webp" alt="" width="350" height="640" loading="lazy">
+              <img class="so so-duz" src="assets/img/fx/durazno.webp" alt="" width="560" height="573" loading="lazy">
+              <img class="so so-cor" src="assets/img/fx/coral.webp" alt="" width="760" height="416" loading="lazy">
+            </div>
+            <div class="scene" data-i="3">
+              <img class="so so-fra" src="assets/img/fx/frasco.webp" alt="" width="270" height="1000" loading="lazy">
+            </div>
+          </div>
+          <span class="feat__ring"></span>
+          <p class="feat__count"><b id="featNum">01</b> / 04</p>
         </div>
-        <h3>Hidratación intensa</h3>
-        <p>Aceite de jojoba y manteca de karité que nutren tus labios todo el día.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 4C10 4 4 9 4 17c0 1 0 2 .5 3C6 15 11 9 20 4Z"/>
-            <path d="M4.5 20c5-1 10-5 12-11"/>
-          </svg>
-        </div>
-        <h3>100% natural</h3>
-        <p>Sin parabenos, sin sulfatos, sin crueldad animal. Ingredientes de origen vegetal.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.1-4-7.5-9-7.5Z"/>
-            <circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/>
-            <circle cx="11" cy="7.5" r="1.1" fill="currentColor" stroke="none"/>
-            <circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
-        <h3>Tonos únicos</h3>
-        <p>Frutos rojos, durazno y coral. Colores que se adaptan a tu tono natural.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 3.5 9.5 8H5.2L7 3.5Z"/>
-            <path d="M5.2 8c-1.5 2.4-1.6 5.4.3 8"/>
-            <path d="M17 3.5l4 1.6-2.3 3.8"/>
-            <path d="M21 5.1c1.3 2.6.9 5.7-1.2 8"/>
-            <path d="M9.3 20.5l-2.6-3.4 4-1.1"/>
-            <path d="M6.7 17.1c2.6 1.3 5.7 1.1 7.9-.8"/>
-          </svg>
-        </div>
-        <h3>Packaging responsable</h3>
-        <p>Envase de vidrio reciclable y producción con huella de carbono neutra.</p>
       </div>
     </div>
   </section>
 
-  <!-- Lifestyle -->
-  <section class="lifestyle">
-    <div class="lifestyle-media">
-      <img src="assets/img/bloom-model.jpg" alt="Modelo aplicándose BLOOM Lip Oil" loading="lazy" width="1122" height="1402">
-    </div>
-    <div class="lifestyle-content">
-      <h2>Se aplica en segundos, se nota todo el día</h2>
-      <p>Fórmula liviana que se desliza sin pegotear, con aplicador de precisión para un brillo perfecto en cada pasada.</p>
-      <ul class="lifestyle-list">
-        <li>✨ Brillo natural, no artificial</li>
-        <li>💧 Efecto plumping suave</li>
-        <li>🌸 Aroma floral delicado</li>
-      </ul>
+  <!-- Aplicación: el brillo se prende con el scroll -->
+  <section class="apply" id="aplicacion" aria-labelledby="applyTitle">
+    <div class="apply__pin">
+      <div class="wrap apply__grid">
+        <figure class="apply__photo">
+          <img src="assets/img/bloom-model.jpg" alt="Modelo aplicándose BLOOM Lip Oil" width="1122" height="1402" loading="lazy">
+          <i class="gloss" id="gloss" aria-hidden="true"></i>
+          <i class="sweep" id="sweep" aria-hidden="true"></i>
+          <svg class="sp sp1" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="sp sp2" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="sp sp3" viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>
+          <figcaption class="apply__meter"><span>Brillo</span><b id="glossNum">0%</b><i class="bar"><u id="glossBar"></u></i></figcaption>
+        </figure>
+
+        <div class="apply__copy">
+          <p class="eyebrow">Aplicador de precisión</p>
+          <h2 id="applyTitle">Se aplica en segundos, <em>se nota todo el día</em></h2>
+          <p class="apply__lead">Fórmula liviana que se desliza sin pegotear, con aplicador de precisión para un brillo perfecto en cada pasada.</p>
+          <ul class="apply__list" id="applyList">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>Brillo natural, no artificial</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>Efecto plumping suave</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg>Aroma floral delicado</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Tonos -->
-  <section class="flavors">
-    <h2>Elegí tu tono</h2>
-    <div class="flavor-row">
-      <div class="flavor-pill" style="--c1:#c06864; --c2:#eeb79c;">
-        <div class="flavor-circle">🍓</div>
-        <span>Frutos Rojos</span>
+  <!-- Tonos: al elegir uno cambia el frasco y el color de toda la sección -->
+  <section class="tones" id="tonos" aria-labelledby="tonesTitle">
+    <i class="tones__splash" id="splash" aria-hidden="true"></i>
+    <div class="wrap tones__grid">
+      <div class="tones__stage" aria-hidden="true">
+        <span class="tones__halo"></span>
+        <img class="tones__bottle" id="toneBottle" src="assets/img/fx/frasco.webp" alt="" width="270" height="1000" loading="lazy">
+        <img class="tones__obj" id="toneObj" src="assets/img/fx/coral.webp" alt="" width="760" height="416" loading="lazy">
       </div>
-      <div class="flavor-pill" style="--c1:#d9a24e; --c2:#eeb79c;">
-        <div class="flavor-circle">🍑</div>
-        <span>Durazno</span>
-      </div>
-      <div class="flavor-pill" style="--c1:#d98b86; --c2:#f6d9d2;">
-        <div class="flavor-circle">🌸</div>
-        <span>Coral</span>
+      <div class="tones__copy">
+        <p class="eyebrow">Tres tonos, un mismo brillo</p>
+        <h2 id="tonesTitle">Elegí tu <em>tono</em></h2>
+        <div class="tones__row" role="radiogroup" aria-label="Tono">
+          <button type="button" class="tone" role="radio" aria-checked="false" data-tone="frutos">
+            <span class="tone__chip" style="--c1:#c06864;--c2:#eeb79c"><img src="assets/img/fx/frutilla.webp" alt="" width="350" height="640" loading="lazy"></span>
+            <span class="tone__name">Frutos Rojos</span>
+          </button>
+          <button type="button" class="tone" role="radio" aria-checked="false" data-tone="durazno">
+            <span class="tone__chip" style="--c1:#d9a24e;--c2:#eeb79c"><img src="assets/img/fx/durazno.webp" alt="" width="560" height="573" loading="lazy"></span>
+            <span class="tone__name">Durazno</span>
+          </button>
+          <button type="button" class="tone is-on" role="radio" aria-checked="true" data-tone="coral">
+            <span class="tone__chip" style="--c1:#d98b86;--c2:#f6d9d2"><img src="assets/img/fx/coral.webp" alt="" width="760" height="416" loading="lazy"></span>
+            <span class="tone__name">Coral</span>
+          </button>
+        </div>
+        <p class="tones__desc" id="toneDesc" aria-live="polite">Coral: rosa cálido con un toque de durazno, el que va con todo.</p>
       </div>
     </div>
   </section>
@@ -173,13 +243,13 @@
   <!-- CTA final -->
   <section class="cta-final" id="preventa">
     <div class="cta-card">
-      <h2>Sé de los primeros en probar BLOOM</h2>
+      <h2>Sé de los primeros en probar <em>BLOOM</em></h2>
       <p>Dejá tu correo y te avisamos apenas abramos la preventa. Además, sumás 20% off en tu primer pedido.</p>
-      <form class="email-form" id="emailForm">
-        <input type="email" id="emailInput" placeholder="tu@email.com" required>
+      <form class="email-form" id="emailForm" novalidate>
+        <input type="email" id="emailInput" placeholder="tu@email.com" aria-label="Tu correo" aria-describedby="formMsg" autocomplete="email">
         <button type="submit" class="btn btn-primary">Anotarme</button>
       </form>
-      <p class="form-msg" id="formMsg"></p>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       <p class="demo-note"><em>Sitio de demostración: este formulario no envía tu correo a ningún servidor real ni aplica descuentos reales.</em></p>
     </div>
   </section>
@@ -187,11 +257,11 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <p class="footer-logo">BLOOM 🌸</p>
+    <div class="foot__giant" id="footGiant" aria-hidden="true"><span style="--i:0">B</span><span style="--i:1">L</span><span style="--i:2">O</span><span style="--i:3">O</span><span style="--i:4">M</span></div>
     <div class="social">
-      <a href="#" aria-label="Instagram">📸</a>
-      <a href="#" aria-label="TikTok">🎵</a>
-      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.2"/></svg></a>
+      <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11 8.5c3-.8 5 .6 4.4 3-.4 1.8-1.7 2.6-3 2.2M11 9l-2 8"/></svg></a>
     </div>
     <div class="footer-note">
       <span>© 2026 BLOOM. Marca ficticia de demostración.</span>
@@ -200,5 +270,6 @@
   </footer>
 
   <script src="assets/js/script.js"></script>
+  <script src="assets/js/fx.js"></script>
 </body>
 </html>

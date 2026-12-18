@@ -1,25 +1,20 @@
+/* BLOOM · base: reveal, cuenta regresiva, ripple en botones y formulario */
 document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initCountdown();
   initRipple();
-  initCursorGlow();
-  initProductTilt();
   initEmailForm();
 });
 
 function initReveal() {
-  const targets = document.querySelectorAll('.card, .flavor-pill, .cta-card, .features h2, .flavors h2, .tagline-content, .lifestyle-media, .lifestyle-content');
+  const targets = document.querySelectorAll('.cta-card');
   targets.forEach(el => el.classList.add('reveal'));
-
+  if (!('IntersectionObserver' in window)) { targets.forEach(el => el.classList.add('visible')); return; }
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), index * 60);
-        observer.unobserve(entry.target);
-      }
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
     });
   }, { threshold: 0.15 });
-
   targets.forEach(el => observer.observe(el));
 }
 
@@ -31,22 +26,17 @@ function initCountdown() {
   const hoursEl = document.getElementById('hours');
   const minutesEl = document.getElementById('minutes');
   const secondsEl = document.getElementById('seconds');
+  if (!daysEl) return;
 
   function update() {
     const diff = launchDate - new Date();
     if (diff <= 0) return;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
-    secondsEl.textContent = String(seconds).padStart(2, '0');
+    const pad = (n) => String(n).padStart(2, '0');
+    daysEl.textContent = pad(Math.floor(diff / 864e5));
+    hoursEl.textContent = pad(Math.floor((diff / 36e5) % 24));
+    minutesEl.textContent = pad(Math.floor((diff / 6e4) % 60));
+    secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
   }
-
   update();
   setInterval(update, 1000);
 }
@@ -57,48 +47,13 @@ function initRipple() {
       const rect = btn.getBoundingClientRect();
       const ripple = document.createElement('span');
       const size = Math.max(rect.width, rect.height);
-
       ripple.classList.add('ripple');
       ripple.style.width = ripple.style.height = `${size}px`;
       ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
       ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
-
       btn.appendChild(ripple);
       setTimeout(() => ripple.remove(), 600);
     });
-  });
-}
-
-function initCursorGlow() {
-  const glow = document.createElement('div');
-  glow.classList.add('cursor-glow');
-  document.body.appendChild(glow);
-
-  const hero = document.querySelector('.hero');
-
-  hero.addEventListener('mouseenter', () => { glow.style.opacity = '1'; });
-  hero.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
-  hero.addEventListener('mousemove', (event) => {
-    glow.style.left = `${event.clientX}px`;
-    glow.style.top = `${event.clientY}px`;
-  });
-}
-
-function initProductTilt() {
-  const product = document.querySelector('.product-frame');
-  const heroVisual = document.querySelector('.hero-visual');
-  if (!product || !heroVisual) return;
-
-  heroVisual.addEventListener('mousemove', (event) => {
-    const rect = heroVisual.getBoundingClientRect();
-    const x = (event.clientX - rect.left - rect.width / 2) / rect.width;
-    const y = (event.clientY - rect.top - rect.height / 2) / rect.height;
-
-    product.style.transform = `rotateY(${x * 25}deg) rotateX(${y * -25}deg)`;
-  });
-
-  heroVisual.addEventListener('mouseleave', () => {
-    product.style.transform = 'rotateY(0deg) rotateX(0deg)';
   });
 }
 
@@ -108,35 +63,58 @@ function initEmailForm() {
   const message = document.getElementById('formMsg');
   if (!form) return;
 
+  /* aviso propio (sin el globito del navegador) */
+  const fail = (text) => {
+    message.textContent = text;
+    message.classList.remove('is-ok');
+    message.classList.add('is-error');
+    input.classList.remove('is-invalid');
+    void input.offsetWidth;
+    input.classList.add('is-invalid');
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  };
+  const clearError = () => {
+    input.classList.remove('is-invalid');
+    input.removeAttribute('aria-invalid');
+    if (message.classList.contains('is-error')) { message.textContent = ''; message.classList.remove('is-error'); }
+  };
+  input.addEventListener('input', clearError);
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!input.value) return;
-
-    message.textContent = `¡Listo! Te avisamos a ${input.value} apenas abramos la preventa.`;
-    launchConfetti();
+    const value = input.value.trim();
+    if (!value) return fail('Escribí tu correo para anotarte.');
+    if (value.indexOf('@') === -1) return fail('Al correo le falta el @. Por ejemplo: nombre@mail.com');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return fail('Ese correo no parece válido. Revisalo y probá de nuevo.');
+    clearError();
+    message.classList.add('is-ok');
+    message.textContent = `¡Listo! Te avisamos a ${value} apenas abramos la preventa.`;
+    launchPetals();
+    if (window.BloomFX) {
+      const r = form.getBoundingClientRect();
+      window.BloomFX.kiss(r.left + r.width / 2, r.top + r.height / 2);
+    }
     form.reset();
   });
 }
 
-function launchConfetti() {
-  const colors = ['#d98b86', '#c06864', '#eeb79c', '#d9a24e', '#f6d9d2'];
-  const pieceCount = 60;
-
-  for (let i = 0; i < pieceCount; i++) {
-    const piece = document.createElement('div');
-    piece.classList.add('confetti-piece');
-
-    const left = Math.random() * 100;
-    const duration = 2 + Math.random() * 1.5;
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const isRound = Math.random() > 0.5;
-
-    piece.style.left = `${left}vw`;
-    piece.style.background = color;
-    piece.style.animationDuration = `${duration}s`;
-    piece.style.borderRadius = isRound ? '50%' : '2px';
-
-    document.body.appendChild(piece);
-    setTimeout(() => piece.remove(), duration * 1000);
+/* lluvia de pétalos (reemplaza al confeti de cuadraditos) */
+function launchPetals() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const count = 26;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('img');
+    p.src = 'assets/img/fx/petalo.webp';
+    p.alt = '';
+    p.className = 'petal-piece';
+    const dur = 2.6 + Math.random() * 2;
+    p.style.left = `${Math.random() * 100}vw`;
+    p.style.width = `${18 + Math.random() * 26}px`;
+    p.style.setProperty('--sway', `${(Math.random() - 0.5) * 160}px`);
+    p.style.animationDuration = `${dur}s`;
+    p.style.animationDelay = `${Math.random() * 0.8}s`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), (dur + 1) * 1000);
   }
 }
